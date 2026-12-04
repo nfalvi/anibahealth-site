@@ -38,3 +38,7 @@ Delete the existing Squarespace A, AAAA, and `www` CNAME records first. Then add
 | CNAME | www  | `<your-github-username>.github.io` |
 
 DNS changes can take a few hours to spread. Keep the Squarespace site subscription active until the new site is live.
+
+## After changing the CSS or JS
+
+`index.html` loads `styles.css?v=2` and `main.js?v=2`. Whenever you change either file, raise that number (`?v=3`, `?v=4`, …) so visitors' browsers download the new version instead of a cached copy.
