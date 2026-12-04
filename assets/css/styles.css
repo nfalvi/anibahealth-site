@@ -13,8 +13,6 @@
   --red: #d0021b;            /* Elliptica red */
   --red-dark: #a80116;
   --navy: #0b1a2e;
-  --teal: #2bc4b4;           /* aniba gradient end */
-  --blue: #2a3c9a;           /* aniba gradient start */
   --radius: 20px;
   --radius-sm: 12px;
   --max: 1200px;
@@ -190,25 +188,17 @@ sub, sup { font-size: 0.65em; }
 .feature p { margin: 0; }
 
 /* ---------- Safety ---------- */
-.section-dark { background: var(--navy); color: #c7cfdb; position: relative; overflow: hidden; }
-.section-dark::before {
-  content: ""; position: absolute; inset: auto -20% -60% auto; width: 70%; aspect-ratio: 1;
-  background: radial-gradient(circle, rgba(43,196,180,0.18), transparent 60%); pointer-events: none;
-}
-.section-dark h2 { color: #fff; margin: 22px 0 22px; }
-.safety-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: center; position: relative; }
-.safety-wordmark { width: 170px; opacity: 0.9; }
-.safety-text { max-width: 520px; color: #dbe2ec; }
-.safety-stat {
-  border: 1px solid rgba(255,255,255,0.14); border-radius: var(--radius);
-  padding: 40px; background: rgba(255,255,255,0.03);
-}
+.section-band { background: var(--photo); }   /* same soft grey as the hero */
+.section-band h2 { margin-bottom: 18px; }
+.safety-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+.safety-text { max-width: 520px; color: var(--ink-2); margin: 0; }
+.safety-stat { padding-left: 64px; border-left: 1px solid rgba(13,17,23,0.15); }
 .safety-stat strong {
   display: block; font-weight: var(--w-strong); letter-spacing: -0.03em;
-  font-size: var(--fs-display); line-height: 1; color: #fff;
+  font-size: var(--fs-display); line-height: 1; color: var(--red);
 }
-.safety-stat sup { color: var(--teal); font-size: 0.5em; vertical-align: top; }
-.safety-stat span { display: block; margin-top: 12px; color: #c7cfdb; }
+.safety-stat sup { font-size: 0.5em; vertical-align: top; }
+.safety-stat span { display: block; margin-top: 12px; color: var(--ink-2); }
 
 /* ---------- Compare ---------- */
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
@@ -231,11 +221,12 @@ sub, sup { font-size: 0.65em; }
 /* ---------- Uses ---------- */
 .uses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .use-card { background: #fff; border-radius: var(--radius); padding: 30px; border: 1px solid var(--line); }
-.use-card-lg { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 40px; padding: 40px; background: var(--ink); border-color: var(--ink); }
+.use-card-lg { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 40px; padding: 40px; border-left: 4px solid var(--red); }
 .use-card-lg .use-tag { grid-column: 1 / -1; }
-.use-card-lg h3 { color: #fff; max-width: 300px; }
-.use-card-lg p { color: #c7cfdb; }
-.use-card-lg .use-places { grid-column: 2; color: var(--teal); font-size: var(--fs-sm); margin: 0; }
+.use-card-lg h3 { max-width: 300px; }
+.use-card-lg p { margin-bottom: 16px; }
+.use-card-lg .use-places { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.use-places li { font-size: var(--fs-sm); color: var(--ink-2); background: var(--tint); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
 .use-tag {
   display: inline-block; justify-self: start; font-size: var(--fs-sm); font-weight: var(--w-strong);
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--red);
@@ -262,7 +253,7 @@ blockquote p { font-weight: var(--w-strong); color: var(--ink); font-size: var(-
 .founder { display: flex; align-items: center; gap: 16px; margin-top: 28px; padding-top: 28px; border-top: 1px solid #dadde2; }
 .founder-mark {
   width: 54px; height: 54px; border-radius: 50%; flex: none;
-  background: linear-gradient(135deg, var(--blue), var(--teal));
+  background: var(--red);
   color: #fff; font-size: var(--fs-sm); font-weight: var(--w-strong); display: grid; place-items: center;
 }
 .founder strong { display: block; color: var(--ink); font-weight: var(--w-strong); }
@@ -318,6 +309,7 @@ blockquote p { font-weight: var(--w-strong); color: var(--ink); font-size: var(-
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .safety-grid, .about-grid, .order-grid { grid-template-columns: 1fr; gap: 40px; }
+  .safety-stat { padding-left: 0; border-left: 0; padding-top: 32px; border-top: 1px solid rgba(13,17,23,0.15); }
   .hero-stage { flex-direction: column; align-items: stretch; min-height: 0; }
   .hero-media { position: relative; top: auto; transform: none; width: 100%; max-width: 640px; margin: 0 auto; }
   .hero-media::after { background: linear-gradient(0deg, var(--photo) 0%, rgba(230,231,233,0) 35%); }
