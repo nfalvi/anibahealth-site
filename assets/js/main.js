@@ -12,6 +12,16 @@ document.querySelectorAll('#nav a').forEach(a =>
   })
 );
 
+// Logo: scroll back to the very top (the header is sticky, so #top alone doesn't move the page)
+document.querySelector('.brand').addEventListener('click', (e) => {
+  e.preventDefault();
+  body.classList.remove('nav-open');
+  toggle.setAttribute('aria-expanded', 'false');
+  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  history.replaceState(null, '', location.pathname);
+});
+
 // Header border on scroll
 const header = document.querySelector('.site-header');
 const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
