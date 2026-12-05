@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=4">
+  <link rel="stylesheet" href="assets/css/styles.css?v=5">
 </head>
 <body>
 
@@ -337,8 +337,34 @@
         <legend>Order</legend>
         <div class="row">
           <label>Facility / organization<input type="text" name="facility" autocomplete="organization" required></label>
-          <label>Quantity (masks)<input type="number" name="quantity" min="1" step="1" inputmode="numeric" required></label>
+          <label>Quantity
+            <select name="quantity" required>
+              <option value="" disabled selected>Select boxes</option>
+              <option value="1 box (50 masks)">1 box · 50 masks</option>
+              <option value="2 boxes (100 masks)">2 boxes · 100 masks</option>
+              <option value="3 boxes (150 masks)">3 boxes · 150 masks</option>
+              <option value="4 boxes (200 masks)">4 boxes · 200 masks</option>
+              <option value="5 boxes (250 masks)">5 boxes · 250 masks</option>
+              <option value="6 boxes (300 masks)">6 boxes · 300 masks</option>
+              <option value="7 boxes (350 masks)">7 boxes · 350 masks</option>
+              <option value="8 boxes (400 masks)">8 boxes · 400 masks</option>
+              <option value="9 boxes (450 masks)">9 boxes · 450 masks</option>
+              <option value="10 boxes (500 masks)">10 boxes · 500 masks</option>
+              <option value="11 boxes (550 masks)">11 boxes · 550 masks</option>
+              <option value="12 boxes (600 masks)">12 boxes · 600 masks</option>
+              <option value="13 boxes (650 masks)">13 boxes · 650 masks</option>
+              <option value="14 boxes (700 masks)">14 boxes · 700 masks</option>
+              <option value="15 boxes (750 masks)">15 boxes · 750 masks</option>
+              <option value="16 boxes (800 masks)">16 boxes · 800 masks</option>
+              <option value="17 boxes (850 masks)">17 boxes · 850 masks</option>
+              <option value="18 boxes (900 masks)">18 boxes · 900 masks</option>
+              <option value="19 boxes (950 masks)">19 boxes · 950 masks</option>
+              <option value="20 boxes (1000 masks)">20 boxes · 1000 masks</option>
+              <option value="More than 20 boxes (see message)">More than 20 boxes (tell us below)</option>
+            </select>
+          </label>
         </div>
+        <p class="field-note">Sold by the box: 50 masks per box, minimum order 1 box.</p>
       </fieldset>
 
       <fieldset>

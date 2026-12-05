@@ -273,14 +273,22 @@ blockquote p { font-weight: var(--w-strong); color: var(--ink); font-size: var(-
 .order-form fieldset { border: 0; margin: 0 0 26px; padding: 0; }
 .order-form legend { font-weight: var(--w-strong); color: var(--ink); font-size: var(--fs-body); margin-bottom: 14px; padding: 0; }
 .order-form label { display: block; font-size: var(--fs-sm); color: var(--ink-2); margin-bottom: 14px; }
-.order-form input, .order-form textarea {
+.order-form input, .order-form textarea, .order-form select {
   display: block; width: 100%; margin-top: 6px;
   font: inherit; font-size: var(--fs-body); color: var(--ink);
   background: #fff; border: 1px solid #d8dbe0; border-radius: 10px;
   padding: 12px 14px; transition: border-color .2s, box-shadow .2s;
 }
-.order-form input:focus, .order-form textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(13,17,23,0.08); }
+.order-form input:focus, .order-form textarea:focus, .order-form select:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(13,17,23,0.08); }
 .order-form textarea { resize: vertical; }
+.order-form select {
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%233b4350' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+}
+.order-form select:invalid { color: var(--muted); }
+.order-form option { color: var(--ink); }
+.field-note { font-size: var(--fs-sm); color: var(--muted); margin: -4px 0 0; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .row-3 { grid-template-columns: 2fr 1fr 1fr; }
 .hp { position: absolute; left: -9999px; }
