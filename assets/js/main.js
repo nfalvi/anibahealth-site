@@ -43,14 +43,83 @@ if ('IntersectionObserver' in window) {
 // Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Formspree submit (stays on page)
+// Order form: order vs message-only, validation, Formspree submit (stays on page)
 const form = document.getElementById('orderForm');
 const status = document.getElementById('formStatus');
+const submitBtn = document.getElementById('submitBtn');
+const subject = form.querySelector('input[name="_subject"]');
+const orderOnly = form.querySelectorAll('.order-only');
+
+const mode = () => form.querySelector('input[name="request_type"]:checked').value === 'Order' ? 'order' : 'message';
+
+function applyMode() {
+  const isOrder = mode() === 'order';
+  orderOnly.forEach(el => {
+    el.hidden = !isOrder;
+    // disabled fields are not sent, so a message-only request has no empty order fields
+    el.querySelectorAll('input, select, textarea').forEach(f => { f.disabled = !isOrder; clearError(f); });
+  });
+  submitBtn.textContent = isOrder ? 'Submit order request' : 'Send message';
+  subject.value = isOrder ? 'New Elliptica order request' : 'New message from anibahealth.com';
+  form.querySelector('textarea[name="message"]').placeholder = isOrder ? 'Anything else we should know?' : 'How can we help?';
+  form.querySelectorAll('[data-required]').forEach(f => { if (f.classList.contains('is-invalid')) clearError(f); });
+}
+
+function isRequired(f) {
+  const r = f.dataset.required;
+  return !f.disabled && (r === 'always' || r === mode());
+}
+
+function errorText(f) {
+  if (f.name === 'quantity') return 'Please select a quantity.';
+  if (f.name === 'email' && f.value.trim()) return 'Please enter a valid email address.';
+  if (f.name === 'message') return 'Please enter your message.';
+  return 'Please fill in this field.';
+}
+
+function showError(f, msg) {
+  f.classList.add('is-invalid');
+  f.setAttribute('aria-invalid', 'true');
+  let e = f.parentElement.querySelector('.field-error');
+  if (!e) { e = document.createElement('span'); e.className = 'field-error'; f.insertAdjacentElement('afterend', e); }
+  e.textContent = msg;
+}
+
+function clearError(f) {
+  f.classList.remove('is-invalid');
+  f.removeAttribute('aria-invalid');
+  const e = f.parentElement.querySelector('.field-error');
+  if (e) e.remove();
+}
+
+function validate() {
+  let first = null;
+  form.querySelectorAll('[data-required], input[type="email"]').forEach(f => {
+    clearError(f);
+    if (f.disabled) return;
+    const empty = !f.value.trim();
+    const badEmail = f.type === 'email' && !empty && !f.checkValidity();
+    if ((isRequired(f) && empty) || badEmail) {
+      showError(f, errorText(f));
+      if (!first) first = f;
+    }
+  });
+  if (first) first.focus();
+  return !first;
+}
+
+form.querySelectorAll('input[name="request_type"]').forEach(r => r.addEventListener('change', applyMode));
+form.addEventListener('input', e => { if (e.target.classList.contains('is-invalid')) clearError(e.target); });
+form.addEventListener('change', e => { if (e.target.classList.contains('is-invalid')) clearError(e.target); });
+applyMode();
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const btn = form.querySelector('button[type="submit"]');
-  btn.disabled = true;
   status.className = 'form-status';
+  status.textContent = '';
+  if (!validate()) return;
+  const isOrder = mode() === 'order';
+  submitBtn.disabled = true;
   status.textContent = 'Sending…';
   try {
     const res = await fetch(form.action, {
@@ -60,8 +129,11 @@ form.addEventListener('submit', async (e) => {
     });
     if (res.ok) {
       form.reset();
+      applyMode();
       status.classList.add('ok');
-      status.textContent = 'Thank you — your order request was received. We’ll be in touch shortly.';
+      status.textContent = isOrder
+        ? 'Thank you — your order request was received. We’ll be in touch shortly.'
+        : 'Thank you — your message was received. We’ll be in touch shortly.';
     } else {
       throw new Error();
     }
@@ -69,6 +141,6 @@ form.addEventListener('submit', async (e) => {
     status.classList.add('err');
     status.textContent = 'Something went wrong. Please try again in a moment.';
   } finally {
-    btn.disabled = false;
+    submitBtn.disabled = false;
   }
 });

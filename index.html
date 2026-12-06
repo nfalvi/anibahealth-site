@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=8">
+  <link rel="stylesheet" href="assets/css/styles.css?v=9">
 </head>
 <body>
 
@@ -31,7 +31,7 @@
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#features">Features</a>
       <a href="#safety">Safety</a>
-      <a href="#compare">Compare</a>
+      <!-- ARCHIVED: <a href="#compare">Compare</a> -->
       <a href="#uses">Clinical use</a>
       <a href="#about">About</a>
       <a href="#order" class="btn btn-sm btn-dark">Place an order</a>
@@ -159,7 +159,9 @@
   </div>
 </section>
 
-<!-- ============ COMPARISON ============ -->
+<!-- ============ COMPARISON (ARCHIVED) ============
+     Hidden from the site. To bring it back: delete this line and the
+     matching "END ARCHIVED" line below, and restore the "Compare" link in the nav.
 <section class="section" id="compare">
   <div class="container">
     <div class="section-head">
@@ -214,9 +216,10 @@
     <p class="table-note">POM: procedural oxygen mask. A red mark indicates a drawback.</p>
   </div>
 </section>
+============ END ARCHIVED COMPARISON ============ -->
 
 <!-- ============ USES ============ -->
-<section class="section section-tint" id="uses">
+<section class="section" id="uses">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Clinical use</p>
@@ -253,7 +256,9 @@
   </div>
 </section>
 
-<!-- ============ IDEA TO PRODUCT ============ -->
+<!-- ============ IDEA TO PRODUCT (ARCHIVED) ============
+     Hidden from the site. To bring it back: delete this comment opening and the
+     matching "END ARCHIVED" line below.
 <section class="section" id="story">
   <div class="container">
     <div class="section-head">
@@ -280,6 +285,7 @@
     </ol>
   </div>
 </section>
+============ END ARCHIVED IDEA TO PRODUCT ============ -->
 
 <!-- ============ ABOUT ============ -->
 <section class="section section-tint" id="about">
@@ -287,7 +293,7 @@
     <div>
       <p class="eyebrow">About</p>
       <blockquote>
-        <p>Elliptica™ Oxygen Mask is designed by an anesthesiologist with over 20 years of clinical experience.</p>
+        <p>Elliptica™ Oxygen Mask is designed by an anesthesiologist with over 25 years of clinical experience.</p>
       </blockquote>
     </div>
     <div class="about-body">
@@ -310,34 +316,39 @@
       <p class="eyebrow">Place an order</p>
       <h2>Bring Elliptica™ to your facility.</h2>
       <p>Tell us about your facility and the quantity you need. We'll follow up to confirm your order, pricing and delivery.</p>
-      <ul class="contact-list">
-        <li><span>Company</span>Aniba Health Solutions, LLC</li>
-      </ul>
     </div>
 
     <!-- Formspree form (Aniba Health account) -->
-    <form class="order-form" id="orderForm" action="https://formspree.io/f/mzegplad" method="POST">
+    <form class="order-form" id="orderForm" action="https://formspree.io/f/mzegplad" method="POST" novalidate>
       <input type="hidden" name="_subject" value="New Elliptica order request">
       <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-      <fieldset>
-        <legend>Contact</legend>
-        <div class="row">
-          <label>Full name<input type="text" name="name" autocomplete="name" required></label>
-          <label>Role / title<input type="text" name="role" autocomplete="organization-title" placeholder="e.g. Nurse manager"></label>
-        </div>
-        <div class="row">
-          <label>Email<input type="email" name="email" autocomplete="email" required></label>
-          <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+      <fieldset class="req-type">
+        <legend>What would you like to do?</legend>
+        <div class="choice">
+          <label><input type="radio" name="request_type" value="Order" checked><span>Place an order</span></label>
+          <label><input type="radio" name="request_type" value="Message only"><span>Send a message only</span></label>
         </div>
       </fieldset>
 
       <fieldset>
+        <legend>Contact</legend>
+        <div class="row">
+          <label>Full name<input type="text" name="name" autocomplete="name" data-required="always"></label>
+          <label>Role / title<input type="text" name="role" autocomplete="organization-title" placeholder="e.g. Nurse manager"></label>
+        </div>
+        <div class="row">
+          <label>Email<input type="email" name="email" autocomplete="email" data-required="always"></label>
+          <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+        </div>
+        <label>Facility / organization<input type="text" name="facility" autocomplete="organization" data-required="order"></label>
+      </fieldset>
+
+      <fieldset class="order-only">
         <legend>Order</legend>
         <div class="row">
-          <label>Facility / organization<input type="text" name="facility" autocomplete="organization" required></label>
           <label>Quantity
-            <select name="quantity" required>
+            <select name="quantity" data-required="order">
               <option value="" disabled selected>Select boxes</option>
               <option value="1 box (50 masks)">1 box · 50 masks</option>
               <option value="2 boxes (100 masks)">2 boxes · 100 masks</option>
@@ -366,7 +377,7 @@
         <p class="field-note">Sold by the box: 50 masks per box, minimum order 1 box.</p>
       </fieldset>
 
-      <fieldset>
+      <fieldset class="order-only">
         <legend>Shipping address</legend>
         <label>Street address<input type="text" name="shipping_street" autocomplete="street-address"></label>
         <label>City<input type="text" name="shipping_city" autocomplete="address-level2"></label>
@@ -432,9 +443,9 @@
         </div>
       </fieldset>
 
-      <label>Message<textarea name="message" rows="4" placeholder="Anything else we should know?"></textarea></label>
+      <label>Message<textarea name="message" rows="4" placeholder="Anything else we should know?" data-required="message"></textarea></label>
 
-      <button type="submit" class="btn btn-red btn-block">Submit order request</button>
+      <button type="submit" class="btn btn-red btn-block" id="submitBtn">Submit order request</button>
       <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -456,6 +467,6 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/main.js?v=4"></script>
 </body>
 </html>

@@ -42,3 +42,8 @@ DNS changes can take a few hours to spread. Keep the Squarespace site subscripti
 ## After changing the CSS or JS
 
 `index.html` loads `styles.css?v=2` and `main.js?v=2`. Whenever you change either file, raise that number (`?v=3`, `?v=4`, …) so visitors' browsers download the new version instead of a cached copy.
+
+## Archived sections
+
+- **Comparison table** ("How Elliptica compares"): still in `index.html` but commented out, so it doesn't show on the site. Search for `COMPARISON (ARCHIVED)`. To restore, delete the opening `<!-- ... COMPARISON (ARCHIVED)` comment lines and the closing `END ARCHIVED COMPARISON -->` line, and put back the `Compare` link in the nav (search for `ARCHIVED: <a href="#compare">`).
+- **From idea to product** (4 prototype photos): commented out the same way. Search for `IDEA TO PRODUCT (ARCHIVED)`.
